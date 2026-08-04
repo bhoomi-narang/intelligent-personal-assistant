@@ -1,9 +1,16 @@
 import React from 'react'
+import Navbar from '../components/navbar'
+import Greetings from '../components/greetings'
+import GetNotes from '../components/getNotes'
+import PostNotes from '../components/postNotes'
 
 const Home = () => {
   return (
     <div>
-      <h1>Intelligent Personal Assistant</h1>
+      <Navbar/>
+      <Greetings/>
+      <GetNotes/>
+      <PostNotes/>
     </div>
   )
 }

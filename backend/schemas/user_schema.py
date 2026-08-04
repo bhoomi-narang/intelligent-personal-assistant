@@ -10,7 +10,6 @@ class UserCreate(BaseModel):
 
 # creating user schema fro log in 
 class UserLogIn(BaseModel):
-    username:Annotated[str, Field(..., max_length=50)]
     email:EmailStr
     password:Annotated[str, Field(..., min_length=8)]
 

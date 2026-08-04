@@ -39,9 +39,9 @@ def login(db:Session, login_user_data: UserLogIn):
     user = get_user_by_email(db, login_user_data.email)
 
     if not user:
-        raise ValueError("Invalid Credentials.")
+        raise ValueError("Invalid Email.")
     if not pwd_verify(login_user_data.password, user.hashed_pwd):
-        raise ValueError("Invalid Credentials.")
+        raise ValueError("Invalid Password.")
     
     access_token = create_access_token(
         data ={
@@ -51,7 +51,12 @@ def login(db:Session, login_user_data: UserLogIn):
         
     return {
         "access_token": access_token,
-        "token_type": "bearer"
+        "token_type": "bearer",
+        "user": {
+        "id": user.id,
+        "username": user.username,
+        "email": user.email
+        }
     }
 
 def get_user_by_id(db:Session, user_id:int):
